@@ -1,0 +1,1131 @@
+<!-- Design System -->
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Authenticating - Wissen Baum</title>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from system prompt -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#b91a24",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed": "#002109",
+                        "primary": "#006e2f",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "background": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#264191",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-container": "#8fa7fe",
+                        "outline": "#6d7b6c",
+                        "outline-variant": "#bccbb9",
+                        "secondary": "#4059aa",
+                        "tertiary-container": "#ff8a83",
+                        "on-secondary-container": "#1d3989",
+                        "on-tertiary-container": "#860011",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-primary-fixed-variant": "#005321",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-container": "#004b1e",
+                        "inverse-primary": "#4ae176",
+                        "on-surface-variant": "#3d4a3d",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#4ae176",
+                        "tertiary-fixed": "#ffdad7",
+                        "primary-container": "#22c55e",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#006e2f",
+                        "surface-container": "#edeeef",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#6bff8f",
+                        "on-secondary-fixed": "#00164e",
+                        "secondary-fixed": "#dce1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .animate-spin-slow {
+            animation: spin 3s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col relative overflow-hidden font-body-lg">
+<!-- Watermark Background -->
+<div class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center opacity-5"><img class="w-full max-w-4xl h-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD44od1g8YdYXu2-5gWUfZGugMy68iVORGNJBGPNchW94n2fN232Zgy4FWXBWDemsf4eVoOCvFQR2ltuUf6euQO_uTTlKs3KgmlgCHaWg-Wh8rYumYdV39FLNs9ijUnV8frXMEyi5QsyM9pHoAB6D9ojBPwLoMxDxptxIq3c78oMpLI7zIyjTc5d_Jt7wgUkNSUgmc9RCxPXYD6kipH9wu8le6VIiDhXYCg2Lx15-EAcqodIaJ8dTZYaceVsBnOLy0tnqI" alt="Wissen Baum Watermark"></div>
+<!-- Slim Header (No Nav Shell for transactional/auth screen) -->
+<header class="w-full py-4 px-margin-mobile md:px-margin-desktop flex items-center justify-start z-10 relative bg-surface border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0wGtEY4jBWyJoRA5D7MvA7_Csl6xLp6tfLsdL4z_WPuVa-CE6TEk-eXvikWHz9HZZEXQJxS2VRiIodYIp1rcFbdn06EuSxWZYV_d4JSP2y0ylZnaycItPZrXgcjJIAMzWQR2XdmHYd1dAZV9NI09VsEr2rgl-8ZSOOAWFA8rkpzy38zUJvH0h8bh9uUzZE-UaAzDyePKyonsBJSd6x6tnXWN5Xz5gELk7AkSXaF8KXIwrnq2OyKtZTwuhlXBTiMwgNMc" alt="Wissen Baum Logo">
+<span class="font-headline-sm text-headline-sm text-primary font-semibold tracking-tight">Wissen Baum</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop z-10 relative">
+<!-- Authentication Card -->
+<div class="bg-surface-container-lowest w-full max-w-md rounded-xl border border-surface-variant shadow-[0px_4px_12px_rgba(0,0,0,0.03)] p-8 md:p-12 flex flex-col items-center justify-center text-center">
+<!-- Logo & Wordmark -->
+<div class="mb-8 flex flex-col items-center">
+<img class="w-16 h-16 object-contain mb-4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVz_2jzEli0EYGn610N9vxThQhiXKg94WEPMepY5EQ7Vv0gI3c9kdMXuJBvK9ZNAgaED0NdgT5NUs_eezqvSL6D8eQtQFoIEyhw7antkpggSNMJMigFNPw5OKUlbSOe9rkMfJUWcGIpjojrz-TTdZE32_-6nS_eHymqiNliKsTeCJDBUJXD1pRSNLE193D4Rp9YSs-ETvT2mYSwaGtywkuMl72YVr06aNDgxfpY3INlh-SGJ7Q7HWFu7GbmP_WeM_kOMs">
+<h1 class="font-headline-md text-headline-md text-on-surface font-semibold">Wissen Baum</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Assessment Portal</p>
+</div>
+<!-- Loading Indicator -->
+<div class="relative w-16 h-16 mb-6 flex items-center justify-center">
+<!-- Outer Spinner -->
+<svg class="absolute inset-0 w-full h-full text-surface-variant animate-spin" fill="none" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="4"></circle>
+</svg>
+<!-- Inner Progress (Green) -->
+<svg class="absolute inset-0 w-full h-full text-primary animate-spin" fill="none" style="animation-direction: reverse; animation-duration: 1.5s;" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="45" stroke="currentColor" stroke-dasharray="70 200" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<!-- Center Icon -->
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: &quot;FILL&quot; 1;">lock</span>
+</div>
+<!-- Status Text -->
+<div class="space-y-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Authenticating...</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px]">Securely connecting to your candidate profile. Please wait.</p>
+</div>
+</div>
+</main>
+<!-- Footer (Minimal for transactional screen) -->
+<footer class="w-full py-6 px-margin-mobile md:px-margin-desktop text-center z-10 relative">
+<p class="font-caption text-caption text-on-surface-variant">© 2024 Wissen Baum LLP. All rights reserved.</p>
+</footer>
+
+
+</body></html>
+
+<!-- Wissen Baum Logo -->
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Wissen Baum - Assessment Completed</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#b91a24",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed": "#002109",
+                        "primary": "#006e2f",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "background": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#264191",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-container": "#8fa7fe",
+                        "outline": "#6d7b6c",
+                        "outline-variant": "#bccbb9",
+                        "secondary": "#4059aa",
+                        "tertiary-container": "#ff8a83",
+                        "on-secondary-container": "#1d3989",
+                        "on-tertiary-container": "#860011",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-primary-fixed-variant": "#005321",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-container": "#004b1e",
+                        "inverse-primary": "#4ae176",
+                        "on-surface-variant": "#3d4a3d",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#4ae176",
+                        "tertiary-fixed": "#ffdad7",
+                        "primary-container": "#22c55e",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#006e2f",
+                        "surface-container": "#edeeef",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#6bff8f",
+                        "on-secondary-fixed": "#00164e",
+                        "secondary-fixed": "#dce1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col relative overflow-hidden">
+<!-- Background Watermark -->
+<div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-5 select-none z-0">
+<img alt="" class="w-[800px] h-[800px] object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWom-gIiKPOYcHrvtV_G2yq-eaH3fgvNOqgt8ta11SwxL0CI1r2jizlW6K58qsJlMYLOtNJpQmD-bfJ8gG80klCiImWq7GPXFnn8i554Zklq0LZ0npLGY0qutxLfm3H3iP5jcHNK_DDHNQJgs876lD1GiYL8r8DUbOjWHDh_fBemtMNSiHsRMl5Zo9Ms0QMEL6EhqxD6jlSZfHJWcY5bM8bI1GBmPFQm-sZdLICMsWwiOOTEs-tz0OiiB0jWj33Y4xeLk">
+</div>
+<!-- Slim Header (Transactional page, no nav shell) -->
+<header class="w-full flex items-center justify-start px-margin-mobile md:px-margin-desktop h-16 bg-surface z-10 border-b border-outline-variant/30">
+<div class="flex items-center gap-2">
+<img alt="" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSDfoXUSWJqcXPORm4PgWASrkd54jLTtbcXxpWP4YAi1EbKHYr1hfMsEEk33tu-SXBbE08YfYyxl7CjY5tcwl34020AvjAucvdWhM4Nk4n-gp6PlSQZXaaOvTP4ifPH12ACrPZrU5iPq-5X54gDkESuMjJ71V8FlkXkZU0TqSCzmi9vAu2PKdZBCAvA2WDAGByH-_vpdr_KkAvop40LV1NlCYDG8IYGfCeAOI7OhmVLZZIeN2YKKGN_7giM3Tdl4OK4BU">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Wissen Baum</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop relative z-10">
+<!-- Central Card -->
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-xl border border-outline-variant p-8 md:p-12 shadow-[0px_4px_12px_rgba(0,0,0,0.03)] flex flex-col items-center text-center">
+<!-- Icon -->
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Content -->
+<h1 class="font-headline-md text-headline-md text-on-surface mb-4">Assessment already completed</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+                Thank you — no further action is needed. If you believe this is a mistake, please contact the recruiting team.
+            </p>
+</div>
+</main>
+<!-- Footer (Minimal for transactional page) -->
+<footer class="w-full py-8 px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center z-10 bg-surface">
+<span class="font-caption text-caption text-on-surface-variant opacity-80">© 2024 Wissen Baum LLP. All rights reserved.</span>
+<div class="flex gap-4 mt-4 md:mt-0 font-caption text-caption text-on-surface-variant opacity-80">
+<span class="">Privacy Policy</span>
+<span class="">Terms of Service</span>
+<span class="">Contact Support</span>
+</div>
+</footer>
+
+
+</body></html>
+
+<!-- 1. Authenticating -->
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Wissen Baum - Assessment Instructions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#b91a24",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed": "#002109",
+                        "primary": "#006e2f",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "background": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#264191",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-container": "#8fa7fe",
+                        "outline": "#6d7b6c",
+                        "outline-variant": "#bccbb9",
+                        "secondary": "#4059aa",
+                        "tertiary-container": "#ff8a83",
+                        "on-secondary-container": "#1d3989",
+                        "on-tertiary-container": "#860011",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-primary-fixed-variant": "#005321",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-container": "#004b1e",
+                        "inverse-primary": "#4ae176",
+                        "on-surface-variant": "#3d4a3d",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#4ae176",
+                        "tertiary-fixed": "#ffdad7",
+                        "primary-container": "#22c55e",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#006e2f",
+                        "surface-container": "#edeeef",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#6bff8f",
+                        "on-secondary-fixed": "#00164e",
+                        "secondary-fixed": "#dce1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-lg">
+<!-- Watermark Logo -->
+<div class="fixed inset-0 pointer-events-none flex items-center justify-center z-0 overflow-hidden opacity-5">
+<img alt="Wissen Baum Watermark" class="w-[80vw] max-w-[800px] h-auto object-contain mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkRyzB8aQLA6DA_u6WzngYJozJl30XXgT1WyjrYHCdrzoH-_Fc98FHQmWgVBXoDwIYFk-w40Oy0LSjRsD0BsiUqsGK4KoC_FlmQ9eZqe2AyGaWPZ_Ir7eY-wRJ12ttyjEStL2EnZFyS9Q78Y5TNEDpGfdxAsyokg2MtwXscfZioaDFHlciO6EsBqX4YlySYYe8HXr1V3krMtjfgcoPtRZ_T1qEtSvpBFdpnMbc72KvGH1w7LMCP1CDkeGChNP9cLjksRI">
+</div>
+<!-- Slim Header -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center px-margin-desktop md:px-margin-desktop px-margin-mobile h-16 bg-surface border-b border-outline-variant shadow-[0px_4px_12px_rgba(0,0,0,0.03)]">
+<div class="flex items-center gap-3 w-full max-w-container-max mx-auto">
+<img alt="Wissen Baum Logo" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA_qunZEF5htarLLSbKJVx94CQZ8-cLe06f9IxURoTd3fuJwtrNIntGSTCvUU-s51IpXqDlUYSywxZx-yJoR6sPtApEu_7Jp1PNtH4SPEL49qUepOHKw1YyjSggVksHBiyPfMGW3gvA14FXe6pYO-anrQtqGnc0z6FoAbOD7ld38Q50D4IaUF1nSNwssM8DUHTNLdUn6miWiZedCHFF2YAf8-xS1jkAOAMmE7nVETLWxqlReBOcRVVsdqRJSqvOvP5iVo">
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Wissen Baum</h1>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center px-margin-mobile md:px-margin-desktop py-24 z-10 relative">
+<!-- Centered Instruction Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-8 md:p-12 w-full max-w-3xl shadow-[0px_4px_12px_rgba(0,0,0,0.03)] relative overflow-hidden">
+<!-- Active Top Border -->
+<div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+<div class="text-center mb-10">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Welcome to your Wissen Baum assessment</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Please read the following instructions carefully before proceeding.</p>
+</div>
+<div class="space-y-6 mb-10">
+<div class="flex items-start gap-4">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary mt-0.5">
+<span class="material-symbols-outlined text-xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">list_alt</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Number of questions</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">The assessment consists of 20 multiple-choice questions designed to evaluate your aptitude.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary mt-0.5">
+<span class="material-symbols-outlined text-xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">No negative marking</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">There is no penalty for incorrect answers. Attempt all questions.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary mt-0.5">
+<span class="material-symbols-outlined text-xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">timer</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">30 seconds per question</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">You will have exactly 30 seconds to answer each question. The timer will start immediately when the question appears.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary mt-0.5">
+<span class="material-symbols-outlined text-xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">rule</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Answer format</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Select the most appropriate answer from the provided options. You cannot change your answer once submitted.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary mt-0.5">
+<span class="material-symbols-outlined text-xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">view_carousel</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Sequential flow</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Questions will be presented one at a time. You cannot go back to previous questions.</p>
+</div>
+</div>
+</div>
+<div class="flex justify-center mt-8 pt-8 border-t border-outline-variant">
+<button class="bg-primary hover:bg-primary-fixed-dim text-on-primary font-label-md text-label-md py-3 px-8 rounded-full transition-colors duration-200 flex items-center gap-2 shadow-sm">
+                    Proceed
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-margin-desktop md:px-margin-desktop px-margin-mobile flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto bg-surface-container-lowest border-t border-outline-variant z-10 relative">
+<div class="font-label-md text-label-md text-on-surface-variant mb-4 md:mb-0">
+            © 2024 Wissen Baum LLP. All rights reserved.
+        </div>
+<div class="flex gap-6">
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Contact Support</a>
+</div>
+</footer>
+
+
+</body></html>
+
+<!-- 2. Already Completed -->
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Assessment Complete | Wissen Baum</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#b91a24",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed": "#002109",
+                        "primary": "#006e2f",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "background": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#264191",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-container": "#8fa7fe",
+                        "outline": "#6d7b6c",
+                        "outline-variant": "#bccbb9",
+                        "secondary": "#4059aa",
+                        "tertiary-container": "#ff8a83",
+                        "on-secondary-container": "#1d3989",
+                        "on-tertiary-container": "#860011",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-primary-fixed-variant": "#005321",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-container": "#004b1e",
+                        "inverse-primary": "#4ae176",
+                        "on-surface-variant": "#3d4a3d",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#4ae176",
+                        "tertiary-fixed": "#ffdad7",
+                        "primary-container": "#22c55e",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#006e2f",
+                        "surface-container": "#edeeef",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#6bff8f",
+                        "on-secondary-fixed": "#00164e",
+                        "secondary-fixed": "#dce1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .watermark-bg {
+            background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCY3-zGHpAA8l96hq1_QElIx4jRLLAkrpWlYy5-2bxPENdRCFlQxcDJpAYeeQBAqSfj3Q-7c1TnQo5cctZHvUqKWY15tk__8kqh6J03GgmS_ItsNx1giTxFq-H0ULyX3ZBO5RGEt3cdJnN1yYTUvYpcwgql3wKhpC7XkYp1I3ni_LysLk5KJne3_s4SevVdoE-H1014eGL5MTDAly59N7Ek8TakOz12miV3Ez6tm88vk5d4bSE4tVMfsQ');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 800px;
+            opacity: 0.05;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col relative overflow-hidden font-body-lg">
+<!-- Watermark Background -->
+<div class="absolute inset-0 watermark-bg z-0 pointer-events-none"></div>
+<!-- Slim Header -->
+<header class="w-full flex items-center py-6 z-10 border-b border-surface-variant bg-surface/80 backdrop-blur-sm p-margin-mobile md:p-margin-desktop">
+<div class="flex items-center gap-3">
+<img alt="Wissen Baum Logo" class="w-8 h-8 rounded-md object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd2KXta7McImPoRbPM8PujhC28AfnwSZckKijm5XNh7ff5-Or1MdPD5SLViDZg0r0AMj4Ts-ew7iIZDK_Fub3unzimZy2EiaKTKQbKc-UgCprQJxIhbmCmV3j2HgYdcA5ovHEIiO1XEaGqVvvGViA3rbI36NvAWO1fJPPObiN4I5pnOy7sW3244fwXYDGSGEb0JVNzNkb3fF3TnrUVNGcI79sYeE6TXxRg47hJAkeKgtkrXg3bu6DFbEYqdJzFYvtisMc">
+<span class="font-headline-sm text-headline-sm text-primary font-semibold tracking-tight">Wissen Baum</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop z-10">
+<!-- Centered Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.03)] max-w-[540px] w-full p-10 flex flex-col items-center text-center relative overflow-hidden">
+<!-- Top Green Border Indicator -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+<!-- Checkmark Icon -->
+<div class="w-20 h-20 rounded-full bg-primary-container flex items-center justify-center mb-8 shadow-[0_0_20px_rgba(34,197,94,0.2)]">
+<span class="material-symbols-outlined text-on-primary-container text-[40px]" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</div>
+<!-- Heading -->
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-4">
+                Thank you for completing your assessment
+            </h1>
+<!-- Subtext -->
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-[400px]">
+                Your responses have been submitted for review. This window will close shortly.
+            </p>
+<!-- Countdown Text -->
+<div class="mt-4 pt-6 border-t border-surface-variant w-full">
+<p class="font-caption text-caption text-on-surface-variant opacity-70" id="countdown-text">
+                    Closing in <span id="countdown-timer" class="">10</span>s
+                </p>
+</div>
+</div>
+</main>
+<script>
+        // Simple countdown logic for visual effect
+        let timeLeft = 10;
+        const timerElement = document.getElementById('countdown-timer');
+        const countdownText = document.getElementById('countdown-text');
+        
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
+            
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                countdownText.textContent = "Window closed.";
+                // In a real scenario, window.close() might be called here
+            }
+        }, 1000);
+    </script>
+
+
+</body></html>
+
+<!-- 3. Instructions -->
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Wissen Baum - Question</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#b91a24",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed": "#002109",
+                        "primary": "#006e2f",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "background": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#264191",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-container": "#8fa7fe",
+                        "outline": "#6d7b6c",
+                        "outline-variant": "#bccbb9",
+                        "secondary": "#4059aa",
+                        "tertiary-container": "#ff8a83",
+                        "on-secondary-container": "#1d3989",
+                        "on-tertiary-container": "#860011",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-primary-fixed-variant": "#005321",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-container": "#004b1e",
+                        "inverse-primary": "#4ae176",
+                        "on-surface-variant": "#3d4a3d",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#4ae176",
+                        "tertiary-fixed": "#ffdad7",
+                        "primary-container": "#22c55e",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#006e2f",
+                        "surface-container": "#edeeef",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#6bff8f",
+                        "on-secondary-fixed": "#00164e",
+                        "secondary-fixed": "#dce1ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- Watermark Background -->
+<div class="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0"><img alt="" class="w-[70vw] h-[70vh] opacity-5 object-contain mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU0uAG2TU4DIgiHxlrasdFyxUhZsFYV8rG5vSqvCna53zEoWFJ7eM0Y00VqHAieNSFhmgF8_El0kJeDgJipVQhWXtj1zlh_jJJckZUPSMZifPh0GE7VLUxhB0balhlZu5qPVG5P-ydCrYHbXbaLDMxcMs1LPp0-6iCq2f25PvGjS-_nDkoEs6UP46bNJuY4JRPktaSgOS3YKDKbpUEVgAa3PANG5m87592iE75ERjyQ6Sl5PzKg2TG2M56GaOeZpF7bV0"></div>
+<!-- Header -->
+<header class="w-full bg-surface-container-lowest border-b border-outline-variant h-16 flex items-center px-margin-mobile md:px-margin-desktop z-10 sticky top-0">
+<div class="max-w-container-max mx-auto w-full flex items-center">
+<img alt="Wissen Baum Logo" class="w-8 h-8 mr-3 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAacq637Q8dC3Q5ZjLGRwBf4AYsd6K64QGIM_XqWIiAJFY2ckBAUDiDMlbW2GkVwR3D8exUz-ADrskMpUUL7aWSya37PfYnXgo-2v1UBDCeLHCaRq1TGx0ppFklfrSbOuc0J0t22ckS0uBea41Jw7UIVuI1KuWJBmZx08XWoRKFlrvNfxP9_CmbChLekg4BnKe8Sv30cRlrsJSsC0CsKOrMlXXQQ4dEGtdfRyd-VJiD3ae1AXkV1uyYPnX_l1zkWFgDiVM">
+<span class="font-headline-md text-headline-md text-primary font-semibold">Wissen Baum</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center py-12 px-margin-mobile md:px-margin-desktop z-10 relative">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm w-full max-w-3xl overflow-hidden flex flex-col relative">
+<!-- Progress Bar -->
+<div class="h-1 w-full bg-surface-variant absolute top-0 left-0">
+<div class="h-full bg-primary" style="width: 40%;"></div>
+</div>
+<div class="p-8 flex flex-col gap-8 mt-1">
+<!-- Question Header Context -->
+<div class="flex justify-between items-center border-b border-surface-variant pb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Question 4 of 10</span>
+<div class="bg-primary-container text-on-primary-container font-bold text-label-md px-6 py-2 rounded-full flex items-center gap-2 border-2 border-primary shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 18px;">timer</span>
+<span class="tracking-tight">0:22</span>
+</div>
+</div>
+<!-- Question Text -->
+<div class="py-4">
+<h2 class="font-headline-lg text-headline-lg md:font-headline-lg md:text-headline-lg text-on-surface mb-4">
+                        Which of the following sorting algorithms has the best worst-case time complexity?
+                    </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Select the single most appropriate algorithmic choice that guarantees efficient performance regardless of the initial data arrangement.
+                    </p>
+</div>
+<!-- Answer Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Option A -->
+<label class="group relative flex items-start cursor-pointer rounded-lg border border-outline-variant p-4 hover:bg-surface-container-low transition-colors duration-200">
+<input class="peer sr-only" name="question4" type="radio" value="A">
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center mr-4 mt-0.5 peer-checked:border-primary peer-checked:bg-primary transition-all">
+<span class="material-symbols-outlined text-white text-xs opacity-0 peer-checked:opacity-100 font-bold">check</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-surface-variant text-on-surface px-2 py-0.5 rounded text-xs font-bold font-mono">A</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Quick Sort</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant block">O(n²) worst-case complexity due to poor pivot selection.</span>
+</div>
+<div class="absolute inset-0 border-2 border-transparent rounded-lg pointer-events-none peer-checked:border-primary peer-checked:shadow-[0_0_0_2px_rgba(34,197,94,0.2)] transition-all"></div>
+</label>
+<!-- Option B -->
+<label class="group relative flex items-start cursor-pointer rounded-lg border border-outline-variant p-4 hover:bg-surface-container-low transition-colors duration-200">
+<input class="peer sr-only" name="question4" type="radio" value="B">
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center mr-4 mt-0.5 peer-checked:border-primary peer-checked:bg-primary transition-all">
+<span class="material-symbols-outlined text-white text-xs opacity-0 peer-checked:opacity-100 font-bold">check</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-surface-variant text-on-surface px-2 py-0.5 rounded text-xs font-bold font-mono">B</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Merge Sort</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant block">O(n log n) guaranteed worst-case time complexity.</span>
+</div>
+<div class="absolute inset-0 border-2 border-transparent rounded-lg pointer-events-none peer-checked:border-primary peer-checked:shadow-[0_0_0_2px_rgba(34,197,94,0.2)] transition-all"></div>
+</label>
+<!-- Option C -->
+<label class="group relative flex items-start cursor-pointer rounded-lg border border-outline-variant p-4 hover:bg-surface-container-low transition-colors duration-200">
+<input class="peer sr-only" name="question4" type="radio" value="C">
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center mr-4 mt-0.5 peer-checked:border-primary peer-checked:bg-primary transition-all">
+<span class="material-symbols-outlined text-white text-xs opacity-0 peer-checked:opacity-100 font-bold">check</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-surface-variant text-on-surface px-2 py-0.5 rounded text-xs font-bold font-mono">C</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Bubble Sort</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant block">O(n²) worst-case complexity, generally inefficient for large datasets.</span>
+</div>
+<div class="absolute inset-0 border-2 border-transparent rounded-lg pointer-events-none peer-checked:border-primary peer-checked:shadow-[0_0_0_2px_rgba(34,197,94,0.2)] transition-all"></div>
+</label>
+<!-- Option D -->
+<label class="group relative flex items-start cursor-pointer rounded-lg border border-outline-variant p-4 hover:bg-surface-container-low transition-colors duration-200">
+<input class="peer sr-only" name="question4" type="radio" value="D">
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center mr-4 mt-0.5 peer-checked:border-primary peer-checked:bg-primary transition-all">
+<span class="material-symbols-outlined text-white text-xs opacity-0 peer-checked:opacity-100 font-bold">check</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-surface-variant text-on-surface px-2 py-0.5 rounded text-xs font-bold font-mono">D</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Insertion Sort</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant block">O(n²) worst-case, though efficient for nearly sorted small data.</span>
+</div>
+<div class="absolute inset-0 border-2 border-transparent rounded-lg pointer-events-none peer-checked:border-primary peer-checked:shadow-[0_0_0_2px_rgba(34,197,94,0.2)] transition-all"></div>
+</label>
+</div>
+<!-- Actions -->
+<div class="pt-6 border-t border-surface-variant flex justify-end">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-3 rounded-DEFAULT w-full md:w-auto hover:bg-[#005a26] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2" disabled="" id="saveBtn">
+                        Save &amp; Continue
+                        <span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple logic to enable the save button when an option is selected
+        const radioButtons = document.querySelectorAll('input[name="question4"]');
+        const saveBtn = document.getElementById('saveBtn');
+
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (document.querySelector('input[name="question4"]:checked')) {
+                    saveBtn.removeAttribute('disabled');
+                }
+            });
+        });
+    </script>
+
+
+</body></html>
+
+<!-- 5. Closing State -->
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Wissen Baum - Question</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#b91a24",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed": "#002109",
+                        "primary": "#006e2f",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "background": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#264191",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-container": "#8fa7fe",
+                        "outline": "#6d7b6c",
+                        "outline-variant": "#bccbb9",
+                        "secondary": "#4059aa",
+                        "tertiary-container": "#ff8a83",
+                        "on-secondary-container": "#1d3989",
+                        "on-tertiary-container": "#860011",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-primary-fixed-variant": "#005321",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-container": "#004b1e",
+                        "inverse-primary": "#4ae176",
+                        "on-surface-variant": "#3d4a3d",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#4ae176",
+                        "tertiary-fixed": "#ffdad7",
+                        "primary-container": "#22c55e",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#006e2f",
+                        "surface-container": "#edeeef",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#6bff8f",
+                        "on-secondary-fixed": "#00164e",
+                        "secondary-fixed": "#dce1ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- Watermark Background -->
+<div class="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuChatalrjPGMQrjN1BXeWlCT_Uo9e8TjRcOMn6pgC_dVS4JeKgpa7pi3emUQqpUok9y4ZiTbVvaMyo2NzQG_olla-GCQj6u0VvGJ23Hbv7Ni9T9d34bvPwL3n4t7EZTJ0cvvAuXYPLBaC2WXK_odgmpGMC0JF0utNDefTZSD80fTCNWYQdpH6y6qrvbdmPCSoG6aa-1G-43e9Pq32b270JTPLsWW-Hd2wQDYxTuReGUUCR5d9XIMmB3sS43dipTo7KgDsI" alt="" class="w-[70vw] h-[70vh] opacity-5 object-contain mix-blend-multiply"></div>
+<!-- Header -->
+<header class="w-full bg-surface-container-lowest border-b border-outline-variant h-16 flex items-center px-margin-mobile md:px-margin-desktop z-10 sticky top-0">
+<div class="max-w-container-max mx-auto w-full flex items-center">
+<img alt="Wissen Baum Logo" class="w-8 h-8 mr-3 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAacq637Q8dC3Q5ZjLGRwBf4AYsd6K64QGIM_XqWIiAJFY2ckBAUDiDMlbW2GkVwR3D8exUz-ADrskMpUUL7aWSya37PfYnXgo-2v1UBDCeLHCaRq1TGx0ppFklfrSbOuc0J0t22ckS0uBea41Jw7UIVuI1KuWJBmZx08XWoRKFlrvNfxP9_CmbChLekg4BnKe8Sv30cRlrsJSsC0CsKOrMlXXQQ4dEGtdfRyd-VJiD3ae1AXkV1uyYPnX_l1zkWFgDiVM">
+<span class="font-headline-md text-headline-md text-primary font-semibold">Wissen Baum</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center py-12 px-margin-mobile md:px-margin-desktop z-10 relative">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm w-full max-w-3xl overflow-hidden flex flex-col relative">
+<!-- Progress Bar -->
+<div class="h-1 w-full bg-surface-variant absolute top-0 left-0">
+<div class="h-full bg-primary" style="width: 100%;"></div>
+</div>
+<div class="p-8 flex flex-col gap-8 mt-1">
+<!-- Question Header Context -->
+<div class="flex justify-between items-center border-b border-surface-variant pb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Question 10 of 10</span>
+<div class="bg-primary-container text-on-primary-container font-label-md text-label-md px-4 py-1.5 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 16px;">timer</span>
+                        0:22
+                    </div>
+</div>
+<!-- Question Text -->
+<div class="py-4">
+<h2 class="font-headline-lg text-headline-lg md:font-headline-lg md:text-headline-lg text-on-surface mb-4">
+                        Which of the following sorting algorithms has the best worst-case time complexity?
+                    </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Select the single most appropriate algorithmic choice that guarantees efficient performance regardless of the initial data arrangement.
+                    </p>
+</div>
+<!-- Answer Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Option A -->
+<label class="group relative flex items-start cursor-pointer rounded-lg border border-outline-variant p-4 hover:bg-surface-container-low transition-colors duration-200">
+<input class="peer sr-only" name="question4" type="radio" value="A">
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center mr-4 mt-0.5 peer-checked:border-primary peer-checked:bg-primary transition-all">
+<span class="material-symbols-outlined text-white text-xs opacity-0 peer-checked:opacity-100 font-bold">check</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-surface-variant text-on-surface px-2 py-0.5 rounded text-xs font-bold font-mono">A</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Quick Sort</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant block">O(n²) worst-case complexity due to poor pivot selection.</span>
+</div>
+<div class="absolute inset-0 border-2 border-transparent rounded-lg pointer-events-none peer-checked:border-primary peer-checked:shadow-[0_0_0_2px_rgba(34,197,94,0.2)] transition-all"></div>
+</label>
+<!-- Option B -->
+<label class="group relative flex items-start cursor-pointer rounded-lg border border-outline-variant p-4 hover:bg-surface-container-low transition-colors duration-200">
+<input class="peer sr-only" name="question4" type="radio" value="B">
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center mr-4 mt-0.5 peer-checked:border-primary peer-checked:bg-primary transition-all">
+<span class="material-symbols-outlined text-white text-xs opacity-0 peer-checked:opacity-100 font-bold">check</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-surface-variant text-on-surface px-2 py-0.5 rounded text-xs font-bold font-mono">B</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Merge Sort</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant block">O(n log n) guaranteed worst-case time complexity.</span>
+</div>
+<div class="absolute inset-0 border-2 border-transparent rounded-lg pointer-events-none peer-checked:border-primary peer-checked:shadow-[0_0_0_2px_rgba(34,197,94,0.2)] transition-all"></div>
+</label>
+<!-- Option C -->
+<label class="group relative flex items-start cursor-pointer rounded-lg border border-outline-variant p-4 hover:bg-surface-container-low transition-colors duration-200">
+<input class="peer sr-only" name="question4" type="radio" value="C">
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center mr-4 mt-0.5 peer-checked:border-primary peer-checked:bg-primary transition-all">
+<span class="material-symbols-outlined text-white text-xs opacity-0 peer-checked:opacity-100 font-bold">check</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-surface-variant text-on-surface px-2 py-0.5 rounded text-xs font-bold font-mono">C</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Bubble Sort</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant block">O(n²) worst-case complexity, generally inefficient for large datasets.</span>
+</div>
+<div class="absolute inset-0 border-2 border-transparent rounded-lg pointer-events-none peer-checked:border-primary peer-checked:shadow-[0_0_0_2px_rgba(34,197,94,0.2)] transition-all"></div>
+</label>
+<!-- Option D -->
+<label class="group relative flex items-start cursor-pointer rounded-lg border border-outline-variant p-4 hover:bg-surface-container-low transition-colors duration-200">
+<input class="peer sr-only" name="question4" type="radio" value="D">
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center mr-4 mt-0.5 peer-checked:border-primary peer-checked:bg-primary transition-all">
+<span class="material-symbols-outlined text-white text-xs opacity-0 peer-checked:opacity-100 font-bold">check</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-surface-variant text-on-surface px-2 py-0.5 rounded text-xs font-bold font-mono">D</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Insertion Sort</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant block">O(n²) worst-case, though efficient for nearly sorted small data.</span>
+</div>
+<div class="absolute inset-0 border-2 border-transparent rounded-lg pointer-events-none peer-checked:border-primary peer-checked:shadow-[0_0_0_2px_rgba(34,197,94,0.2)] transition-all"></div>
+</label>
+</div>
+<!-- Actions -->
+<div class="pt-6 border-t border-surface-variant flex justify-end">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-3 rounded-DEFAULT w-full md:w-auto hover:bg-[#005a26] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2" disabled="" id="saveBtn">Submit <span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span></button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple logic to enable the save button when an option is selected
+        const radioButtons = document.querySelectorAll('input[name="question4"]');
+        const saveBtn = document.getElementById('saveBtn');
+
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (document.querySelector('input[name="question4"]:checked')) {
+                    saveBtn.removeAttribute('disabled');
+                }
+            });
+        });
+    </script>
+
+
+</body></html>
